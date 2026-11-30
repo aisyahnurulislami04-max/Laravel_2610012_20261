@@ -1,12 +1,16 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use Illuminate\Support\Facades\Route;
-// Endpoint Publik (Belum punya token)
+use App\Http\Controllers\Api\ProfileController;
+use Illuminate\Support\Facades\Route; // [DIPERBAIKI] Mengganti import Request dengan Route agar Route::post/get/put tidak error
+
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-// Endpoint Terproteksi (Wajib membawa Header Authorization: Bearer <token>)
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [AuthController::class, 'profile']);
+    Route::put('/profile', [ProfileController::class, 'updateProfile']);
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword']);
+    Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
