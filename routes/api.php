@@ -1,9 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ProdukController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -14,13 +13,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'updatePassword']);
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
 
-    // Referensi & Quick-Add Kategori / Satuan
+    // [DITAMBAHKAN] Referensi & Quick-Add Kategori / Satuan
     Route::get('/produk/referensi', [ProdukController::class, 'referensi']);
     Route::post('/kategori', [ProdukController::class, 'storeKategori']);
     Route::post('/satuan', [ProdukController::class, 'storeSatuan']);
 
-
-    // CRUD Master Produk + Stok Terpisah
+    // [DITAMBAHKAN] CRUD Master Produk + Stok Terpisah
     Route::get('/produk', [ProdukController::class, 'index']);
     Route::post('/produk', [ProdukController::class, 'store']);
     Route::get('/produk/{produk}', [ProdukController::class, 'show']);

@@ -39,6 +39,7 @@ class GambarProdukService
         imagesavealpha($canvas, true);
         $transparent = imagecolorallocatealpha($canvas, 0, 0, 0, 127);
         imagefilledrectangle($canvas, 0, 0, $newW, $newH, $transparent);
+
         imagecopyresampled($canvas, $source, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
         ob_start();
         if (function_exists('imagewebp')) {
